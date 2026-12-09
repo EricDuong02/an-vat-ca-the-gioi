@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}{% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  {{ content_for_header }}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</head>
+<body>
+  {% section 'header' %}
+  <main id="main" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+
+  <div id="cart-drawer-overlay" class="drawer-overlay" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Giỏ hàng</h2>
+      <button type="button" id="drawer-close" aria-label="Đóng">✕</button>
+    </div>
+    <div id="drawer-items" class="drawer-items"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total"><span>Tạm tính</span><strong id="drawer-total">0₫</strong></div>
+      <a href="/cart" class="btn btn-block">Xem giỏ hàng</a>
+      <a href="/checkout" class="btn btn-primary btn-block">Thanh toán</a>
+    </div>
+  </aside>
+</body>
+</html>

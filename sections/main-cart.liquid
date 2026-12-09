@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="container cart-page">
+    <h1 class="page-title">Giỏ hàng</h1>
+    {% if cart.item_count == 0 %}
+      <p>Giỏ hàng đang trống. <a href="/collections/all">Mua sắm ngay &rarr;</a></p>
+    {% else %}
+      <form action="/cart" method="post">
+        {% for item in cart.items %}
+          <div class="cart-line">
+            <a href="{{ item.url }}">
+              <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" width="100" height="133">
+            </a>
+            <div class="cart-line-info">
+              <a href="{{ item.url }}" class="cart-line-title">{{ item.product.title }}</a>
+              <p class="cart-line-variant">{{ item.variant.title }}</p>
+              <p class="cart-line-price">{{ item.price | money }}</p>
+            </div>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" class="qty-input">
+            <strong>{{ item.line_price | money }}</strong>
+          </div>
+        {% endfor %}
+        <div class="cart-summary">
+          <p>Tạm tính: <strong>{{ cart.total_price | money }}</strong></p>
+          <p class="cart-note">Phí vận chuyển 25.000₫ — miễn phí cho đơn từ 299.000₫.</p>
+          <button type="submit" name="update" class="btn">Cập nhật giỏ</button>
+          <button type="submit" name="checkout" class="btn btn-primary">Thanh toán</button>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trang giỏ hàng",
+  "settings": []
+}
+{% endschema %}

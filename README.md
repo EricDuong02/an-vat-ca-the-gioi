@@ -1,61 +1,41 @@
-# Ăn Vặt Cả Thế Giới — Shopify Storefront (Demo)
+# Ăn Vặt Cả Thế Giới — Shopify Theme
 
-Website bán bánh kẹo cho shop **Ăn Vặt Cả Thế Giới** (TikTok Shop: @anvatcathegioiahi)
-— slogan *NGON KHÓ CƯỠNG*.
+Theme Shopify viết riêng cho shop kẹo **Ăn Vặt Cả Thế Giới**
+("NGON KHÓ CƯỠNG"). Repo này **là** theme của store
+`1bv5p9-2u.myshopify.com` — sửa code ở đây rồi deploy thì store đổi theo.
+Một nguồn duy nhất, không còn 2 code riêng rẽ.
 
-🌐 Web live: **https://ericduong02.github.io/an-vat-ca-the-gioi/**
+## Có gì trong theme
 
-## Tính năng
+- `layout/theme.liquid` — khung trang, header, footer, giỏ hàng trượt (drawer)
+- `sections/hero.liquid` — banner đỏ/vàng, tiêu đề + slogan
+- `sections/featured-collection.liquid` — lưới sản phẩm trang chủ
+- `sections/main-product.liquid` — trang chi tiết sản phẩm
+- `sections/main-collection.liquid` — trang bộ sưu tập (có phân trang)
+- `sections/main-cart.liquid` — trang giỏ hàng
+- `snippets/product-card.liquid` — thẻ sản phẩm (ảnh tỉ lệ 3:4 cố định,
+  thẻ cao bằng nhau nên các hàng thẳng tắp)
+- `assets/theme.css` / `assets/theme.js` — giao diện + giỏ hàng AJAX
 
-- Trang chủ + 15 sản phẩm thật của shop (tên, giá tham khảo, ảnh thật)
-- Tìm kiếm + lọc theo danh mục (Kẹo / Kẹo dẻo / Bánh / Socola / Hạt & đậu / Healthy)
-- Trang chi tiết sản phẩm, chọn số lượng
-- Giỏ hàng lưu localStorage, tăng/giảm/xóa, tiến độ miễn phí vận chuyển (đơn từ 299.000đ)
-- 3 combo giá tốt chỉ bán trên website (chiến lược: TikTok Shop bán lẻ giá rẻ, website bán combo giá trị cao)
-- Checkout COD: validate họ tên / SĐT Việt Nam (10 số, bắt đầu bằng 0) / địa chỉ, tạo mã đơn `AVCTG-YYMMDD-XXXX`
-- Test end-to-end bằng Playwright (7 test, chạy trên bản build thật qua `vite preview`)
+Sản phẩm, giá, tồn kho lấy trực tiếp từ Shopify (không hard-code trong theme).
+15 sản phẩm đã có sẵn trên store, ảnh thật, giá tham khảo (xem lại giá bán
+chính thức trong Admin → Products trước khi mở bán).
 
-## Chạy local
+## Deploy lên Shopify
+
+Cách nhanh nhất (Shopify CLI):
 
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # tsc + vite build
-npm run preview    # http://localhost:4173
-npm run test:e2e   # Playwright, tu dong dung preview server
+shopify theme push --store 1bv5p9-2u.myshopify.com
 ```
 
-## Dữ liệu & giá — đọc kỹ trước khi bán thật
+Hoặc deploy bằng tay: nhân bản theme đang live trong Admin
+(Online Store → Themes → ... → Duplicate), ghi đè các file trong repo lên
+bản copy đó, rồi Publish.
 
-- Sản phẩm, giá và ảnh trong `src/data/products.ts` + `src/data/productImages.ts`
-  lấy từ bảng giá shop đã kiểm tra ngày **26/10/2026** (Shopee / Lazada).
-  **Giá là giá tham khảo**, chủ shop cần cập nhật giá bán chính thức trước khi nhận đơn thật.
-- Ảnh sản phẩm nhúng base64 (thumbnail) để deploy tĩnh không cần server ảnh.
-- Đơn hàng hiện chỉ là **demo phía client** (COD, mã đơn random, không trừ kho,
-  không gửi email, không thanh toán thật).
+## Lưu ý
 
-## Nối Shopify thật (khi có store)
-
-Shop hiện chưa có store Shopify kết nối. Code đã chuẩn bị sẵn adapter
-kiểu Shopify trong `src/lib/shopify.ts`:
-
-1. Tạo store Shopify, bật Storefront API, lấy Storefront access token.
-2. Copy `.env.example` thành `.env` và điền:
-   - `VITE_SHOPIFY_STORE_DOMAIN=ten-shop.myshopify.com`
-   - `VITE_SHOPIFY_STOREFRONT_TOKEN=shpat_...`
-3. `loadCatalog()` sẽ tự lấy sản phẩm từ Storefront API thay cho catalog local.
-   (Cần thêm bước đồng bộ giỏ → Shopify cart/checkout trước khi bán thật.)
-
-## Deploy
-
-GitHub Actions tự động:
-
-- `ci.yml` — mỗi push lên `main`: build + chạy Playwright E2E.
-- `deploy.yml` — build với `--base=/an-vat-ca-the-gioi/` và deploy lên GitHub Pages.
-
-Bật Pages một lần trong repo Settings → Pages → Source: **GitHub Actions**.
-
-## Công nghệ
-
-Vite + React 19 + TypeScript, CSS thuần (không UI framework),
-Playwright, GitHub Actions.
+- Store đang ở chế độ dev (trang mật khẩu "Opening soon" bật). Muốn public:
+  chọn gói rồi bấm Private → Public → Launch store trong Online Store.
+- Bản web React cũ đã dời sang `../an-vat-ca-the-gioi-react-backup`
+  (chỉ giữ làm tham khảo, không dùng nữa).

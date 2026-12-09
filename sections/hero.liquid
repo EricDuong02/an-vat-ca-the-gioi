@@ -1,0 +1,21 @@
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">ĂN VẶT NHẬP KHẨU &middot; GIAO NHANH TOÀN QUỐC</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="hero-sub">{{ section.settings.subheading }}</p>
+    <a class="btn btn-yellow" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Ăn Vặt Cả Thế Giới" },
+    { "type": "text", "id": "subheading", "label": "Câu giới thiệu", "default": "NGON KHÓ CƯỠNG — Kẹo, bánh, socola nhập khẩu chính hãng, giá tốt mỗi ngày." },
+    { "type": "text", "id": "button_label", "label": "Nút bấm", "default": "Mua ngay" },
+    { "type": "url", "id": "button_link", "label": "Link nút bấm", "default": "/collections/all" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

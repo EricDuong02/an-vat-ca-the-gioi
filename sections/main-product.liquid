@@ -1,0 +1,36 @@
+<section class="section product-page">
+  <div class="container product-layout">
+    <div class="product-media">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}" width="900" height="1200">
+      {% endif %}
+    </div>
+    <div class="product-info">
+      <p class="product-vendor">{{ product.vendor }}</p>
+      <h1>{{ product.title }}</h1>
+      <div class="product-price">
+        <strong>{{ product.price | money }}</strong>
+        {% if product.compare_at_price > product.price %}
+          <s>{{ product.compare_at_price | money }}</s>
+          <span class="badge-sale">Giảm {{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%</span>
+        {% endif %}
+      </div>
+      <div class="product-desc">{{ product.description }}</div>
+      {% form 'product', product, data-add-form: true %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <label class="qty-label">Số lượng
+          <input type="number" name="quantity" value="1" min="1" class="qty-input">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Thêm vào giỏ</button>
+      {% endform %}
+      <p class="product-meta">Mã: {{ product.selected_or_first_available_variant.sku }} &middot; Tồn kho: {{ product.selected_or_first_available_variant.inventory_quantity }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trang sản phẩm",
+  "settings": []
+}
+{% endschema %}
